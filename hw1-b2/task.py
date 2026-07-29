@@ -20,6 +20,45 @@ def convolve(image, kernel, padding="replicate"):
         for j in range(kw):
             out += ker[i, j] * padded[i:i + img.shape[0], j:j + img.shape[1]]
     return out
+import numpy as np
+
+
+def convolve_without_explicit_flip(image, kernel, padding="replicate"):
+    img = image.astype(np.float64)
+    kernel = kernel.astype(np.float64)
+
+    kh, kw = kernel.shape
+    py, px = kh // 2, kw // 2
+
+    mode = "edge" if padding == "replicate" else "constant"
+
+    padded = np.pad(
+        img,
+        ((py, py), (px, px)),
+        mode=mode
+    )
+
+    rows, cols = img.shape
+    out = np.zeros_like(img)
+
+    for x in range(rows):
+        for y in range(cols):
+            total = 0.0
+
+            for i in range(kh):
+                for j in range(kw):
+                    # Reverse the neighborhood indexing instead
+                    # of explicitly flipping the kernel.
+                    image_value = padded[
+                        x + kh - 1 - i,
+                        y + kw - 1 - j
+                    ]
+
+                    total += kernel[i, j] * image_value
+
+            out[x, y] = total
+
+    return out
 
 def gaussian_kernel(size, sigma):
     """Normalized size x size 2D Gaussian kernel."""
@@ -32,7 +71,7 @@ original = cv2.imread(IMAGE_PATH, cv2.IMREAD_GRAYSCALE)
 f = original.astype(np.float64)
 
 kernel = gaussian_kernel(size=5, sigma=1.0)                      # f_blur = f * g → mask = f − f_blur → result = f + k × mask
-f_blur = convolve(f, kernel)                                     # step 1: blur
+f_blur = convolve_without_explicit_flip(f, kernel)                                     # step 1: blur
 mask = f - f_blur                                                # step 2: lost high-frequency detail
 sharpened = np.clip(f + 1.0 * mask, 0, 255).astype(np.uint8)     # step 3: add detail back (k = 1)
 
