@@ -1,0 +1,23 @@
+### Task: Reconstruct the Original RGB Image from a Histogram-Equalized Image
+
+You are given:
+
+1. The **PDF (Probability Distribution Function)** of the original image's **HSV Value (V) channel**.
+2. An **RGB image** whose **V channel has been histogram equalized** (only the V channel was modified; Hue (H) and Saturation (S) remain unchanged).
+
+Your task is to **reconstruct an approximation of the original RGB image** by estimating the original **V channel** using the provided PDF.
+
+#### Input Files
+
+* `boat_hsv_v_pdf.npy` – PDF of the original V channel.
+* `equalized_image_hsv_v.png` – Histogram-equalized RGB image (input for reconstruction).
+
+> `boat.jpg` is provided **only for visual comparison** and must **not** be used in the reconstruction process.
+
+#### Output
+
+1. Reconstructed RGB image.
+2. PDF comparison of the reconstructed and equalized V channels.
+3. CDF comparison of the reconstructed and equalized V channels.
+
+**Note:** Save all images in **8-bit (uint8)** format.

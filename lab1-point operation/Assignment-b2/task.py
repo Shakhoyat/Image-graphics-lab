@@ -8,19 +8,19 @@ IMAGE_PATH = "hw1-b2\homework_a2_b2.png"
 OUTPUT_DIR = "outputs"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-def convolve(image, kernel, padding="replicate"):
-    """2D convolution: flip the kernel, then slide-and-sum over the image."""
-    img = image.astype(np.float64)
-    ker = kernel[::-1, ::-1]  # flip
-    kh, kw = ker.shape
-    py, px = kh // 2, kw // 2
-    padded = np.pad(img, ((py, py), (px, px)), mode="edge" if padding == "replicate" else "constant")
-    out = np.zeros_like(img)
-    for i in range(kh):
-        for j in range(kw):
-            out += ker[i, j] * padded[i:i + img.shape[0], j:j + img.shape[1]]
-    return out
-import numpy as np
+# def convolve(image, kernel, padding="replicate"):
+#     """2D convolution: flip the kernel, then slide-and-sum over the image."""
+#     img = image.astype(np.float64)
+#     ker = kernel[::-1, ::-1]  # flip
+#     kh, kw = ker.shape
+#     py, px = kh // 2, kw // 2
+#     padded = np.pad(img, ((py, py), (px, px)), mode="edge" if padding == "replicate" else "constant")
+#     out = np.zeros_like(img)
+#     for i in range(kh):
+#         for j in range(kw):
+#             out += ker[i, j] * padded[i:i + img.shape[0], j:j + img.shape[1]]
+#     return out
+
 
 
 def convolve_without_explicit_flip(image, kernel, padding="replicate"):
